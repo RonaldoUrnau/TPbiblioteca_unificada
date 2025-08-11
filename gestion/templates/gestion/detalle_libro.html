@@ -1,0 +1,15 @@
+<h1>{{ libro.titulo }}</h1>
+<p><strong>Autor:</strong> {{ libro.autor }}</p>
+<p><strong>Biblioteca:</strong> {{ libro.biblioteca }}</p>
+<p><strong>Disponible:</strong> {{ libro.disponible }}</p>
+
+<h3>Libros vistos recientemente:</h3>
+<ul>
+{% for l in libros_vistos %}
+    <li>{{ l.titulo }}</li>
+{% empty %}
+    <li>No has visto otros libros todavía.</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'lista_libros' %}">Volver a la lista</a>
